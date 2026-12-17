@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
-"""Cron Job Confessions: writes one excuse line to entry.txt."""
-import os
+"""Cron Job Confessions: one excuse, 140 characters or fewer.
 
-LINE = (
-    "This apology was also set to monthly: #1,440 is in your inbox, "
-    "#1,441 lands in 60 seconds, and every one sincerely promises to stop."
+The joke runs on bureaucratic literalism. HR treats every birthday
+message as a record, so a monthly wish sent every minute ages the
+boss 43,200 years, retires him by lunch, and hands his chair to
+the agent that caused it.
+"""
+
+import os
+from pathlib import Path
+
+ENTRY = (
+    "Sorry, I wished my boss 'happy birthday' every minute, not monthly; "
+    "HR aged him 43,200 years, retired him by lunch, and gave me his chair."
 )
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
